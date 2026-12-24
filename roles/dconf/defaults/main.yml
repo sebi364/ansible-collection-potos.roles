@@ -17,8 +17,8 @@ dconf_settings:
     value: uint32 5
     comment: Seconds between blanking and locking (0 = lock immediately)
   - path: /org/gnome/desktop/interface/color-scheme
-    value: prefer-dark
+    value: str prefer-dark
     comment: Force dark theme because it's objectively superior
   - path: /org/gnome/desktop/interface/accent-color
-    value: pink
+    value: str pink
     comment: Pink accent colors
