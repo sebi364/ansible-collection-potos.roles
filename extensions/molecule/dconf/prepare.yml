@@ -23,7 +23,7 @@
 
     - name: Plant a stale setting the role must remove
       ansible.builtin.copy:
-        dest: /etc/dconf/db/local.d/99-potos-enforced
+        dest: /etc/dconf/db/local.d/99-potos
         content: |
           [org/brotherhood]
           helmet=true
@@ -31,7 +31,7 @@
 
     - name: Plant a stale lock the role must remove
       ansible.builtin.copy:
-        dest: /etc/dconf/db/local.d/locks/99-potos-enforced
+        dest: /etc/dconf/db/local.d/locks/99-potos
         content: |
           /org/brotherhood/helmet
         mode: "0644"

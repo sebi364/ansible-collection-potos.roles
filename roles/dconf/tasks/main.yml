@@ -7,7 +7,7 @@
       '{{ item.path }}' is not a dconf key path. It has to start with '/'
       and must not end with '/' or contain '//'.
     quiet: true
-  loop: "{{ dconf_settings }}"
+  loop: "{{ __dconf_settings }}"
   loop_control:
     label: "{{ item.path }}"
 
