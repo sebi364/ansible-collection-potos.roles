@@ -20,5 +20,5 @@ dconf_settings:
     value: "'prefer-dark'"
     comment: Force dark theme because it's objectively superior
   - path: /org/gnome/desktop/interface/accent-color
-    value: "'pink'""
+    value: "'pink'"
     comment: Pink accent colors
