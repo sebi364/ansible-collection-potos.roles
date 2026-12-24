@@ -1,0 +1,18 @@
+---
+# Name of the system dconf database the settings are written to
+dconf_db_name: local
+
+# Name of the keyfile and of the lock file in the database
+dconf_filename: 99-potos-enforced
+
+# Settings to enforce and lock
+dconf_settings:
+  - path: /org/gnome/desktop/session/idle-delay
+    value: uint32 295
+    comment: Seconds of inactivity before the screen blanks (5 minutes)
+  - path: /org/gnome/desktop/screensaver/lock-enabled
+    value: true
+    comment: Lock the screen when it blanks
+  - path: /org/gnome/desktop/screensaver/lock-delay
+    value: uint32 5
+    comment: Seconds between blanking and locking (0 = lock immediately)

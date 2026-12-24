@@ -1,0 +1,2 @@
+---
+dconf_db_dir: "/etc/dconf/db/{{ dconf_db_name }}.d"

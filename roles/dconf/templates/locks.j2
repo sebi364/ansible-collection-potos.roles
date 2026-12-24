@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+{% for path in dconf_settings | map(attribute='path') | unique %}
+{{ path }}
+{% endfor %}

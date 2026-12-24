@@ -1,0 +1,59 @@
+---
+argument_specs:
+  main:
+    short_description: Role to manage forced dconf options of Potos Linux Clients.
+    description:
+      - Writes O(dconf_settings) as a keyfile to the system dconf database
+        O(dconf_db_name) and locks every key in it, so users cannot change
+        them. The database is rebuilt with C(dconf update) when a file
+        changes.
+      - The database has to be listed in the dconf C(user) profile. The
+        profile shipped by Fedora lists V(local), V(site) and V(distro).
+      - Keyfiles of a database are read in alphabetical order, the last
+        value of a key wins.
+
+    options:
+      dconf_db_name:
+        description:
+          - Name of the system dconf database. The files are written to
+            C(/etc/dconf/db/<dconf_db_name>.d).
+        type: str
+        required: false
+        default: local
+      dconf_filename:
+        description:
+          - Name of the keyfile in the database directory and of the lock
+            file in its C(locks) directory. Keep the high number prefix so
+            the keyfile wins over other keyfiles of the database.
+        type: str
+        required: false
+        default: 99-potos-enforced
+      dconf_settings:
+        description:
+          - Settings to enforce and lock. Settings removed from this list are
+            removed from the client.
+          - Defaults to the screen lock settings in C(defaults/main.yml),
+            setting this replaces them.
+        type: list
+        elements: dict
+        required: false
+        options:
+          path:
+            description:
+              - Full path of the dconf key, e.g.
+                V(/org/gnome/desktop/screensaver/lock-enabled).
+            type: str
+            required: true
+          value:
+            description:
+              - Value of the key in GVariant text format, e.g. V(true),
+                V(uint32 295) or V('a string'). Strings need single quotes
+                inside the value. YAML booleans are written as V(true) and
+                V(false).
+            type: raw
+            required: true
+          comment:
+            description:
+              - Comment written above the setting in the keyfile.
+            type: str
+            required: false
